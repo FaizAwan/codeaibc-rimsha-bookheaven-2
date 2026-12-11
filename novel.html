@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayan aur Hoorain - Urdu Novel - Book Heaven</title>
+  <meta name="description" content="Ayan aur Hoorain: ek romantic, emotional aur suspense Urdu novel, Roman Urdu mein.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .novel-wrap { display: grid; grid-template-columns: 260px 1fr; gap: 28px; padding: 40px 0 70px; align-items: start; }
+    .novel-toc { padding: 20px; position: sticky; top: 100px; max-height: calc(100vh - 140px); overflow-y: auto; }
+    .novel-toc h3 { margin-bottom: 12px; }
+    .novel-toc button {
+      display: block; width: 100%; text-align: left; background: none; border: none; padding: 10px 12px;
+      border-radius: 10px; font: inherit; color: var(--text); cursor: pointer; margin-bottom: 4px; font-size: .92rem;
+    }
+    .novel-toc button:hover, .novel-toc button.active { background: linear-gradient(135deg, var(--primary-2), var(--accent)); color: #fff; }
+    .novel-body { padding: 36px 40px; }
+    .novel-body h2 { font-size: 1.9rem; margin-bottom: 8px; }
+    .chapter-sub { color: var(--primary); font-weight: 600; margin-bottom: 22px; font-size: .9rem; text-transform: uppercase; letter-spacing: .12em; }
+    .chapter-text { font-family: "Inter", system-ui, sans-serif; font-size: 1.02rem; line-height: 1.85; white-space: pre-wrap; }
+    .chapter-text .dialogue-block { color: var(--primary); font-style: italic; }
+    .chapter-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+    .novel-intro { text-align: center; margin-bottom: 10px; }
+    @media (max-width: 960px) {
+      .novel-wrap { grid-template-columns: 1fr; }
+      .novel-toc { position: static; max-height: none; }
+      .novel-body { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">📚 Book Heaven</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html" class="nav-only-user">My Account</a>
+        <a href="admin.html" class="nav-only-admin">Admin</a>
+        <a href="login.html" id="authLink">Login</a>
+        <a href="cart.html" class="cart-link">🛒 Cart <span class="badge" id="cartCount">0</span></a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container novel-intro">
+        <p class="eyebrow">Urdu Novel · Roman Urdu</p>
+        <h1>Ayan aur Hoorain</h1>
+        <p>Mohabbat, sabr, dhoka aur qurbani ki ek kahani. Romantic, emotional aur suspense se bharpoor.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="novel-wrap">
+        <aside class="glass novel-toc">
+          <h3>Chapters</h3>
+          <div id="tocList"></div>
+        </aside>
+        <article class="glass novel-body" id="chapterView">
+          <p class="muted">Novel load ho rahi hai...</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>📚 <strong>Book Heaven</strong> - Where Every Book Opens a New World.</p>
+      <p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="categories.html">Categories</a></p>
+      <p class="muted">© 2025 Book Heaven. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function () {
+      const view = document.getElementById("chapterView");
+      const toc = document.getElementById("tocList");
+      let chapters = [];
+      let current = 0;
+
+      // Split the novel text file into chapters.
+      // Each chapter starts with a line "CHAPTER N: Title" followed by a ==== line.
+      function parse(text) {
+        const parts = text.split(/\n(?==+\nCHAPTER \d+:)/);
+        const list = [];
+        parts.forEach(part => {
+          const m = part.match(/CHAPTER (\d+): ([^\n]+)\n=+\n([\s\S]*)/);
+          if (m) list.push({ num: Number(m[1]), title: m[2].trim(), body: m[3].trim() });
+        });
+        return list;
+      }
+
+      function show(i) {
+        current = i;
+        const c = chapters[i];
+        const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        // Dialogue lines and chapter hooks get highlighted styling.
+        const body = esc(c.body).split("\n").map(line => {
+          if (/^(---|Dialogue|Chapter Ending Hook)/.test(line)) return `<span class="dialogue-block">${line}</span>`;
+          return line;
+        }).join("\n");
+        view.innerHTML = `
+          <p class="chapter-sub">Chapter ${c.num}</p>
+          <h2>${esc(c.title)}</h2>
+          <div class="chapter-text">${body}</div>
+          <div class="chapter-nav">
+            <button class="btn btn-ghost btn-sm" id="prevBtn" ${i === 0 ? "disabled" : ""}>← Pichli Chapter</button>
+            <button class="btn btn-primary btn-sm" id="nextBtn" ${i === chapters.length - 1 ? "disabled" : ""}>Agli Chapter →</button>
+          </div>`;
+        document.querySelectorAll("#tocList button").forEach((b, idx) => b.classList.toggle("active", idx === i));
+        document.getElementById("prevBtn").onclick = () => show(i - 1);
+        document.getElementById("nextBtn").onclick = () => show(i + 1);
+        window.scrollTo({ top: view.offsetTop - 90, behavior: "smooth" });
+      }
+
+      fetch("novel/ayan-hoorain.txt")
+        .then(r => { if (!r.ok) throw new Error("not found"); return r.text(); })
+        .then(text => {
+          chapters = parse(text);
+          if (!chapters.length) throw new Error("no chapters");
+          toc.innerHTML = chapters.map((c, i) => `<button data-i="${i}">${c.num}. ${c.title}</button>`).join("");
+          toc.querySelectorAll("button").forEach(b => b.addEventListener("click", () => show(Number(b.dataset.i))));
+          show(0);
+        })
+        .catch(() => {
+          view.innerHTML = `<p class="muted">Novel file load nahi ho saki. Yakeen karein ke "novel/ayan-hoorain.txt" project mein majood hai.</p>`;
+        });
+    })();
+  </script>
+</body>
+</html>

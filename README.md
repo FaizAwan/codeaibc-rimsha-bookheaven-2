@@ -1,2 +1,5 @@
-# codeaibc-rimsha-bookheaven-2
-BOOKHEAVEN by Rimsha
+# BOOKHEAVEN
+
+Built by **Rimsha** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/rimsha/bookheaven-2/

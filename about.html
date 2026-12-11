@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Book Heaven</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">📚 Book Heaven</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html" class="nav-only-user">My Account</a>
+        <a href="admin.html" class="nav-only-admin">Admin</a>
+        <a href="login.html" id="authLink">Login</a>
+        <a href="cart.html" class="cart-link">🛒 Cart <span class="badge" id="cartCount">0</span></a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Our Story</p>
+        <h1>About Book Heaven</h1>
+        <p>We believe every book opens a new world, and every reader deserves a guide.</p>
+      </div>
+    </section>
+
+    <section class="container section" style="padding-top:20px">
+      <div class="grid-two">
+        <div class="glass about-box">
+          <h2 style="margin-bottom:14px">Our Mission</h2>
+          <p>Book Heaven was founded to make discovering great books feel personal, joyful and effortless. We curate every shelf with care, from timeless fiction to the newest voices in business and science.</p>
+          <p>Our team of readers reviews every title so you can shop with confidence and find a book that truly fits you.</p>
+        </div>
+        <div class="glass about-box">
+          <h2 style="margin-bottom:14px">What We Stand For</h2>
+          <p>✦ Curated selections over endless clutter.</p>
+          <p>✦ Honest ratings from real readers.</p>
+          <p>✦ Fast, careful delivery and secure checkout.</p>
+          <p>✦ A community that loves books as much as we do.</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="glass stat"><strong>12K+</strong><span class="muted">Books in Stock</span></div>
+        <div class="glass stat"><strong>85K+</strong><span class="muted">Happy Readers</span></div>
+        <div class="glass stat"><strong>4.8★</strong><span class="muted">Average Rating</span></div>
+        <div class="glass stat"><strong>120+</strong><span class="muted">Featured Authors</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>📚 <strong>Book Heaven</strong> - Where Every Book Opens a New World.</p>
+      <p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="categories.html">Categories</a></p>
+      <p class="muted">© 2025 Book Heaven. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

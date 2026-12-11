@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - Book Heaven</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">📚 Book Heaven</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html" class="nav-only-user">My Account</a>
+        <a href="admin.html" class="nav-only-admin">Admin</a>
+        <a href="login.html" id="authLink">Login</a>
+        <a href="cart.html" class="cart-link">🛒 Cart <span class="badge" id="cartCount">0</span></a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero" style="padding-bottom:0">
+      <p class="eyebrow">Your Selection</p>
+      <h1>Shopping Cart</h1>
+    </section>
+    <div class="cart-layout" id="cartLayout">
+      <div id="cartItems"></div>
+      <aside class="glass summary">
+        <h3 style="margin-bottom:16px">Order Summary</h3>
+        <div class="summary-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div class="summary-row"><span>Shipping</span><span id="shipping">$0.00</span></div>
+        <div class="summary-row"><span>Tax (8%)</span><span id="tax">$0.00</span></div>
+        <div class="summary-row total"><span>Total</span><span id="total">$0.00</span></div>
+        <a href="checkout.html" class="btn btn-primary btn-block" id="checkoutBtn" style="margin-top:18px">Proceed to Checkout</a>
+        <p class="secure-note">🔒 Secure, encrypted checkout</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>📚 <strong>Book Heaven</strong> - Where Every Book Opens a New World.</p>
+      <p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="categories.html">Categories</a></p>
+      <p class="muted">© 2025 Book Heaven. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function () {
+      const wrap = document.getElementById("cartItems");
+      const layout = document.getElementById("cartLayout");
+
+      function render() {
+        const cart = Store.getCart();
+        UI.updateCartBadge();
+        if (!cart.length) {
+          layout.innerHTML = `
+            <div class="glass empty-state" style="grid-column:1/-1">
+              <div class="icon">🛒</div>
+              <h2>Your cart is empty</h2>
+              <p class="muted" style="margin:10px 0 20px">Discover your next favorite book.</p>
+              <a href="books.html" class="btn btn-primary">Browse Books</a>
+            </div>`;
+          return;
+        }
+        wrap.innerHTML = cart.map(line => {
+          const b = Store.getBook(line.bookId);
+          if (!b) return "";
+          return `
+            <div class="glass cart-item">
+              <img src="${b.cover}" alt="${UI.escapeHtml(b.title)}">
+              <div>
+                <h3 style="font-size:1.1rem">${UI.escapeHtml(b.title)}</h3>
+                <p class="muted">${UI.escapeHtml(b.author)} · ${UI.money(b.price)}</p>
+                <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+                  <input type="number" min="1" max="${b.stock}" value="${line.qty}" class="qty-input" data-qty="${b.id}" aria-label="Quantity">
+                  <button class="remove-btn" data-remove="${b.id}">Remove</button>
+                </div>
+              </div>
+              <div class="price">${UI.money(b.price * line.qty)}</div>
+            </div>`;
+        }).join("");
+        const subtotal = cart.reduce((s, l) => { const b = Store.getBook(l.bookId); return s + (b ? b.price * l.qty : 0); }, 0);
+        const shipping = subtotal > 50 || subtotal === 0 ? 0 : 4.99;
+        const tax = subtotal * 0.08;
+        document.getElementById("subtotal").textContent = UI.money(subtotal);
+        document.getElementById("shipping").textContent = UI.money(shipping);
+        document.getElementById("tax").textContent = UI.money(tax);
+        document.getElementById("total").textContent = UI.money(subtotal + shipping + tax);
+        wrap.querySelectorAll("[data-qty]").forEach(inp => inp.addEventListener("change", e => {
+          Store.setQty(inp.dataset.qty, Number(e.target.value) || 1);
+          render();
+        }));
+        wrap.querySelectorAll("[data-remove]").forEach(btn => btn.addEventListener("click", () => {
+          Store.removeFromCart(btn.dataset.remove);
+          UI.toast("Removed from cart");
+          render();
+        }));
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

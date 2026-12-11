@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Books - Book Heaven</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">📚 Book Heaven</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html" class="nav-only-user">My Account</a>
+        <a href="admin.html" class="nav-only-admin">Admin</a>
+        <a href="login.html" id="authLink">Login</a>
+        <a href="cart.html" class="cart-link">🛒 Cart <span class="badge" id="cartCount">0</span></a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">The Catalog</p>
+        <h1>Explore Every Story</h1>
+        <p>Search, filter and sort our full collection of books.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="filter-bar glass">
+        <input type="search" id="searchInput" placeholder="Search title or author..." aria-label="Search books">
+        <select id="categorySelect" aria-label="Filter by category"></select>
+        <select id="sortSelect" aria-label="Sort books">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+
+      <div class="layout-split">
+        <aside class="side-filter glass">
+          <h3>Price Range</h3>
+          <label><input type="radio" name="price" value="all" checked> All prices</label>
+          <label><input type="radio" name="price" value="under15"> Under $15</label>
+          <label><input type="radio" name="price" value="15to25"> $15 – $25</label>
+          <label><input type="radio" name="price" value="over25"> Over $25</label>
+          <h3 style="margin-top:20px">Minimum Rating</h3>
+          <label><input type="radio" name="rating" value="0" checked> Any rating</label>
+          <label><input type="radio" name="rating" value="4"> 4★ & up</label>
+          <label><input type="radio" name="rating" value="4.5"> 4.5★ & up</label>
+          <label><input type="checkbox" id="inStockOnly"> In stock only</label>
+        </aside>
+        <div>
+          <p class="muted" id="resultCount" style="margin-bottom:16px"></p>
+          <div class="grid" id="booksGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>📚 <strong>Book Heaven</strong> - Where Every Book Opens a New World.</p>
+      <p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="categories.html">Categories</a></p>
+      <p class="muted">© 2025 Book Heaven. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const search = document.getElementById("searchInput");
+      const catSel = document.getElementById("categorySelect");
+      const sortSel = document.getElementById("sortSelect");
+      const grid = document.getElementById("booksGrid");
+      const count = document.getElementById("resultCount");
+
+      catSel.innerHTML = `<option value="">All categories</option>` + CATEGORIES.map(c => `<option>${c.name}</option>`).join("");
+      if (params.get("q")) search.value = params.get("q");
+      if (params.get("category")) catSel.value = params.get("category");
+      if (params.get("sort")) sortSel.value = params.get("sort");
+
+      function applyFilters() {
+        const q = search.value.trim().toLowerCase();
+        const cat = catSel.value;
+        const price = document.querySelector('input[name="price"]:checked').value;
+        const minRating = Number(document.querySelector('input[name="rating"]:checked').value);
+        const inStock = document.getElementById("inStockOnly").checked;
+
+        let list = Store.getBooks().filter(b => {
+          if (q && !(b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q))) return false;
+          if (cat && b.category !== cat) return false;
+          if (price === "under15" && b.price >= 15) return false;
+          if (price === "15to25" && (b.price < 15 || b.price > 25)) return false;
+          if (price === "over25" && b.price <= 25) return false;
+          if (b.rating < minRating) return false;
+          if (inStock && b.stock <= 0) return false;
+          return true;
+        });
+
+        switch (sortSel.value) {
+          case "price-asc": list.sort((a, b) => a.price - b.price); break;
+          case "price-desc": list.sort((a, b) => b.price - a.price); break;
+          case "rating": list.sort((a, b) => b.rating - a.rating); break;
+          case "newest": list.sort((a, b) => b.year - a.year); break;
+          default: list.sort((a, b) => Number(b.featured) - Number(a.featured));
+        }
+
+        grid.innerHTML = "";
+        count.textContent = `${list.length} book${list.length === 1 ? "" : "s"} found`;
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty"><p>No books match your filters.</p></div>`;
+          return;
+        }
+        list.forEach((b, i) => grid.appendChild(UI.bookCard(b, i)));
+      }
+
+      [search, catSel, sortSel].forEach(el => el.addEventListener("input", applyFilters));
+      document.querySelectorAll('input[name="price"], input[name="rating"], #inStockOnly')
+        .forEach(el => el.addEventListener("change", applyFilters));
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>

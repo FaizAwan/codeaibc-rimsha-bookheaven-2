@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Heaven - Where Every Book Opens a New World</title>
+  <meta name="description" content="Book Heaven: a premium online bookstore with bestsellers, new arrivals, curated categories and a featured Urdu novel.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">📚 Book Heaven</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="books.html">Books</a>
+        <a href="categories.html">Categories</a>
+        <a href="novel.html">Novel</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html" class="nav-only-user">My Account</a>
+        <a href="admin.html" class="nav-only-admin">Admin</a>
+        <a href="login.html" id="authLink">Login</a>
+        <a href="cart.html" class="cart-link">🛒 Cart <span class="badge" id="cartCount">0</span></a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-content glass fade-up">
+        <p class="eyebrow">Welcome to Book Heaven</p>
+        <h1>Where Every Book Opens a New World.</h1>
+        <p class="lead">Discover curated stories, bestselling authors and fresh arrivals, delivered to your door.</p>
+        <form class="hero-search" id="heroSearch">
+          <input type="search" id="heroSearchInput" placeholder="Search titles, authors or genres..." aria-label="Search books">
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+        <div class="hero-actions">
+          <a href="books.html" class="btn btn-primary">Browse Books</a>
+          <a href="categories.html" class="btn btn-ghost">Explore Categories</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="section-head">
+        <h2>Featured Books</h2>
+        <a href="books.html">View all →</a>
+      </div>
+      <div class="grid" id="featuredGrid"></div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Bestsellers</h2>
+          <a href="books.html?sort=rating">View all →</a>
+        </div>
+        <div class="grid" id="bestsellerGrid"></div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="section-head">
+        <h2>New Arrivals</h2>
+        <a href="books.html?sort=newest">View all →</a>
+      </div>
+      <div class="grid" id="newGrid"></div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Browse by Category</h2>
+          <a href="categories.html">All categories →</a>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="section-head">
+        <h2>Featured Story</h2>
+        <a href="novel.html">Read full novel →</a>
+      </div>
+      <div class="glass novel-teaser reveal">
+        <div class="novel-teaser-text">
+          <p class="eyebrow">Urdu Novel · Roman Urdu</p>
+          <h3 class="novel-teaser-title">Ayan aur Hoorain</h3>
+          <p class="novel-teaser-genre">Romantic · Emotional · Suspense</p>
+          <p class="muted">Lahore ki ek galli mein shuru hoti hai ek khamosh mohabbat. Ayan, ek mehnati aur ghareeb lekin izzatdaar larka, aur Hoorain, ek khoobsurat aur nek dil ladki jiski aankhon mein bade khwab hain. Lekin jab ek purani diary, ek raaz bhari USB aur ek khatarnak sach samne aata hai, to dono ki mohabbat, waada aur qurbani ka imtihan shuru ho jata hai. Dhoka, sabr aur kamyabi se bhari yeh kahani aapko aakhir tak baandh kar rakhegi.</p>
+          <p class="novel-teaser-meta muted">20 chapters · Har chapter ke aakhir mein ek naya mor</p>
+          <div class="hero-actions" style="justify-content:flex-start">
+            <a href="novel.html" class="btn btn-primary">Padhna Shuru Karein</a>
+            <a href="novel.html#chapter-1" class="btn btn-ghost">Pehla Chapter</a>
+          </div>
+        </div>
+        <div class="novel-teaser-chapters">
+          <h4>Kahani ke Chapters</h4>
+          <ol>
+            <li>Lahore ki Pehli Subah</li>
+            <li>Dil ki Pehli Dastak</li>
+            <li>Pehla Ikraar aur Pehla Doukhan</li>
+            <li>Dr. Javed ki Mehfil</li>
+            <li>Kabristan ki Raat</li>
+            <li>Mohabbat ka Iqrar</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head"><h2>What Readers Say</h2></div>
+        <div class="reviews-grid">
+          <blockquote class="glass review-card">"Book Heaven recommendations are spot on. Every order feels like a gift."<footer>— Amara K., ★★★★★</footer></blockquote>
+          <blockquote class="glass review-card">"Beautiful shopping experience and fast delivery. My reading list has never been better."<footer>— Daniel R., ★★★★★</footer></blockquote>
+          <blockquote class="glass review-card">"The curated categories helped me discover authors I now love."<footer>— Priya S., ★★★★☆</footer></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="container glass newsletter-box">
+        <h2>Join the Reader's Circle</h2>
+        <p>Get new arrivals, exclusive offers and reading picks in your inbox.</p>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" id="newsletterEmail" placeholder="you@example.com" required aria-label="Email address">
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p class="form-msg" id="newsletterMsg"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>📚 <strong>Book Heaven</strong> - Where Every Book Opens a New World.</p>
+      <p><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="categories.html">Categories</a> · <a href="novel.html">Novel</a></p>
+      <p class="muted">© 2025 Book Heaven. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
